@@ -14,6 +14,10 @@
   ...
 }:
 {
+  imports = [
+    ./qbittorrent.nix
+  ];
+
   config = {
     home.packages = with pkgs; [
       zotero
