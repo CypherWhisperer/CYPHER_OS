@@ -29,7 +29,10 @@
       gearlever
 
       # ────────────────────────────────────────────────────────────────────────
-      # Grok tooling: grok: CYPHEROS_GROK_TOOLING; for more
+      # Grok tooling: grok: CYPHEROS_GROK_TOOLING; for more.
+      #
+      # Grok Bot is currently handled via (appimage-run and/or GearLever);
+      # the package is yet to be officially packaged under nixpkgs
       # ────────────────────────────────────────────────────────────────────────
       grok-build
       #grok-cli
