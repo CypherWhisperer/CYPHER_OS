@@ -21,6 +21,8 @@
   config = {
     home.packages = with pkgs; [
       zotero
+      appimage-run
+      gearlever
     ];
   };
 }
