@@ -21,8 +21,18 @@
   config = {
     home.packages = with pkgs; [
       zotero
+
+      # ────────────────────────────────────────────────────────────────────────
+      # Extra (non-nix-supported) packages support/ tooling.
+      # ────────────────────────────────────────────────────────────────────────
       appimage-run
       gearlever
+
+      # ────────────────────────────────────────────────────────────────────────
+      # Grok tooling: grok: CYPHEROS_GROK_TOOLING; for more
+      # ────────────────────────────────────────────────────────────────────────
+      grok-build
+      #grok-cli
     ];
   };
 }
