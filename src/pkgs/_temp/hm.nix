@@ -16,6 +16,7 @@
 {
   imports = [
     ./qbittorrent.nix
+    ./chess.nix
   ];
 
   config = {
