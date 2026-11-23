@@ -22,6 +22,7 @@
   config = {
     home.packages = with pkgs; [
       zotero
+      mendeley
 
       # ────────────────────────────────────────────────────────────────────────
       # Extra (non-nix-supported) packages support/ tooling.
@@ -37,6 +38,11 @@
       # ────────────────────────────────────────────────────────────────────────
       grok-build
       #grok-cli
+
+      # ────────────────────────────────────────────────────────────────────────
+      # Math-related Packages.
+      # ────────────────────────────────────────────────────────────────────────
+      geogebra6 # plotting (initiated by game dev assignment 2)
     ];
   };
 }
