@@ -14,6 +14,10 @@
   ...
 }:
 {
+  imports = [
+    ./syncthing_system.nix
+  ];
+
   config = {
     #environment.systemPackages = with pkgs; [];
   };

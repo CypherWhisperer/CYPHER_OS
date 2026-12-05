@@ -17,6 +17,7 @@
   imports = [
     ./qbittorrent.nix
     ./chess.nix
+    ./syncthing_hm.nix
   ];
 
   config = {
