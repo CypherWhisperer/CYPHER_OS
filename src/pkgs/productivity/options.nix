@@ -15,7 +15,7 @@
     logseq.enable = lib.mkEnableOption "Logseq knowledge base";
     affine.enable = lib.mkEnableOption "AFFiNE knowledge base";
     libreOffice.enable = lib.mkEnableOption "LibreOffice Suite";
-    obsidian.enable = lib.mkEnableOption "Obsidian Desktop Productivity App";
+    # obsidian -> ./obsidian/options.nix
 
     drawio.enable = lib.mkEnableOption "Drawio Software System Design App";
     staruml.enable = lib.mkEnableOption "StarUML Software System Design App";

@@ -17,7 +17,10 @@ let
   homePrefix = "${cypherOsConstants.homeDirectory}/";
 in
 {
-  imports = [ ./options.nix ];
+  imports = [
+    ./options.nix
+    ./obsidian/options.nix
+  ];
 
   config = {
     # ──────────────────────────────────────────────────────────────────────────

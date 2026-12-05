@@ -10,13 +10,13 @@
     ./options.nix
     ./defaults.nix
 
+    ./obsidian
     ./affine_hm.nix
     ./anydesk.nix
     ./drawio.nix
     ./libreoffice.nix
     ./logseq.nix
     ./obs.nix
-    ./obsidian.nix
     ./rustdesk_hm.nix
     ./staruml.nix
     ./zathura.nix
