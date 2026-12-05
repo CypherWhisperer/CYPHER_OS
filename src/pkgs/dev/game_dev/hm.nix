@@ -24,14 +24,17 @@ in
     # DEFAULTS CONFIGURATION.
     # ──────────────────────────────────────────────────────────────────────────
     {
-      cypher-os.pkgs.dev.gameDev.enable = lib.mkDefault config.cypher-os.pkgs.dev.enable;
+      #cypher-os.pkgs.dev.gameDev.enable = lib.mkDefault config.cypher-os.pkgs.dev.enable;
+      cypher-os.pkgs.dev.gameDev.enable = lib.mkDefault false;
       cypher-os.pkgs.dev.gameDev.dotnet.enable = lib.mkDefault cfg.enable;
       cypher-os.pkgs.dev.gameDev.debug.netcoredbg.enable = lib.mkDefault cfg.enable;
       cypher-os.pkgs.dev.gameDev.debug.mono.enable = lib.mkDefault cfg.enable;
 
-      cypher-os.pkgs.dev.gameDev.gui.enable = lib.mkDefault (
-        config.cypher-os.pkgs.dev.enable && cypherOsProfile == "desktop"
-      );
+      #cypher-os.pkgs.dev.gameDev.gui.enable = lib.mkDefault (
+      #  config.cypher-os.pkgs.dev.enable && cypherOsProfile == "desktop"
+      #);
+      cypher-os.pkgs.dev.gameDev.gui.enable = lib.mkDefault false;
+
       cypher-os.pkgs.dev.gameDev.gui.unity.enable = lib.mkDefault cfg.gui.enable;
     }
 
@@ -100,3 +103,8 @@ in
     }
   ];
 }
+# ──────────────────────────────────────────────────────────────────────────────
+# RFC: GODOT; Consider Godot (FOSS) if game dev ever crosses thy path again.
+# ──────────────────────────────────────────────────────────────────────────────
+# https://godotengine.org
+# ──────────────────────────────────────────────────────────────────────────────
