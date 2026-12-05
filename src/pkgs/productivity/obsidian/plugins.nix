@@ -223,6 +223,20 @@ let
     manifestHash = "sha256-P9rRA18GNmoVEabILnhASOlhWKkJPWB0BASWNWmRhzg=";
     stylesHash = "sha256-j+WA+FnGzyrW+81gC9ObWfkJCWzogRWNDFjRfB+zYYU=";
   };
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # PDF++ — link-based and file-embedded PDF annotation.
+  # Releases: https://github.com/RyotaUshio/obsidian-pdf-plus/releases
+  # ────────────────────────────────────────────────────────────────────────────
+  pluginPdfPlus = mkPlugin {
+    pname = "obsidian-pdf-plus";
+    version = "0.40.31";
+    owner = "RyotaUshio";
+    repo = "obsidian-pdf-plus";
+    mainJsHash = "sha256-P9OVygFf+BLfikjnXaDsenq1pvWUBtN1RwiYsfcqrJM=";
+    manifestHash = "sha256-3KUBZbdDFs2yt2ySCEN0mXvnlJ0hazHvzswrgv9KCGw=";
+    stylesHash = "sha256-TZRNbqeqWB/c2DZ8nYqwnzfFqMWU4zZUd5X3ny7eQGY=";
+  };
 in
 {
   imports = [ ./options.nix ];
@@ -422,6 +436,154 @@ in
               # sandboxed/launched with a stripped PATH
               # (e.g. a .desktop entry that doesn't source our shell env).
               # ────────────────────────────────────────────────────────────────
+            };
+          }
+
+          # ────────────────────────────────────────────────────────────────────
+          # PDF++ — settings map to .obsidian/plugins/pdf-plus/data.json
+          # Docs: https://ryotaushio.github.io/obsidian-pdf-plus/
+          # ────────────────────────────────────────────────────────────────────
+          {
+            pkg = pluginPdfPlus;
+            settings = {
+              # ────────────────────────────────────────────────────────────────
+              # ── Updates ─────────────────────────────────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # The plugin version is pinned by Nix. The built-in 24h update
+              # checker would only produce notifications that cannot be acted on.
+              # ────────────────────────────────────────────────────────────────
+              "autoCheckForUpdates" = false;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Writing annotations into the PDF file ───────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Master switch for the file-embedded mode (highlights, links and
+              # comments written into the PDF itself, visible in other viewers).
+              # This mutates the file, so it should only ever touch working
+              # copies.
+              # ────────────────────────────────────────────────────────────────
+              "enablePDFEdit" = true;
+              # ────────────────────────────────────────────────────────────────
+              # Author name stamped on embedded annotations.
+              # ────────────────────────────────────────────────────────────────
+              "author" = "Cypher Whisperer";
+              # ────────────────────────────────────────────────────────────────
+              # false = highlights are link-only by default; embedding is opt-in
+              # per highlight through the write-to-file toggle in the toolbar.
+              # ────────────────────────────────────────────────────────────────
+              "defaultWriteFileToggle" = false;
+              # ────────────────────────────────────────────────────────────────
+              # Opacity of highlights written into the file.
+              # ────────────────────────────────────────────────────────────────
+              "writeHighlightToFileOpacity" = 0.2;
+              # ────────────────────────────────────────────────────────────────
+              # Keep confirmation prompts for destructive actions. Deleting an
+              # annotation that has backlinks asks first.
+              # ────────────────────────────────────────────────────────────────
+              "enableAnnotationDeletion" = true;
+              "warnEveryAnnotationDelete" = false;
+              "warnBacklinkedAnnotationDelete" = true;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Backlink highlighting (link-based mode) ─────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Every vault link that targets a PDF selection is drawn as a
+              # highlight in the viewer. This is the core two-way trace.
+              # ────────────────────────────────────────────────────────────────
+              "highlightBacklinks" = true;
+              "selectionBacklinkVisualizeStyle" = "highlight";
+              # ────────────────────────────────────────────────────────────────
+              # Highlight the matching passage in the PDF when hovering a
+              # backlink in the backlinks pane, and the reverse.
+              # ────────────────────────────────────────────────────────────────
+              "highlightBacklinksPane" = true;
+              "highlightOnHoverBacklinkPane" = true;
+              # ────────────────────────────────────────────────────────────────
+              # Canvas cards that link into a PDF also produce highlights.
+              # ────────────────────────────────────────────────────────────────
+              "highlightBacklinksInCanvas" = true;
+              # ────────────────────────────────────────────────────────────────
+              # Backlinks pane shows only links to the page currently open.
+              # ────────────────────────────────────────────────────────────────
+              "filterBacklinksByPageDefault" = true;
+              # ────────────────────────────────────────────────────────────────
+              # Double-clicking a highlight opens its backlink.
+              # ────────────────────────────────────────────────────────────────
+              "doubleClickHighlightToOpenBacklink" = true;
+              # ────────────────────────────────────────────────────────────────
+              # Hovering a highlight shows a preview of the linking note.
+              # ────────────────────────────────────────────────────────────────
+              "hoverHighlightAction" = "preview";
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Note ↔ PDF association ──────────────────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Frontmatter property that ties a markdown note to a PDF
+              # (e.g. `PDF: "[[book.pdf]]"`), giving each book a home note.
+              # Use a real Obsidian property, not a Dataview inline field;
+              # the plugin warns about the latter.
+              # ────────────────────────────────────────────────────────────────
+              "proxyMDProperty" = "PDF";
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Copy formats ────────────────────────────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Copied links are wrapped in a callout of this type, which
+              # carries the highlight colour in its metadata.
+              # ────────────────────────────────────────────────────────────────
+              "useCallout" = true;
+              "calloutType" = "PDF";
+              "calloutIcon" = "highlighter";
+              # ────────────────────────────────────────────────────────────────
+              # Collapse line breaks in copied text and clean up hyphenation.
+              # ────────────────────────────────────────────────────────────────
+              "copyAsSingleLine" = true;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Highlight palette (Catppuccin Mocha) ────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Names are the colour keys used in link metadata (lower-cased).
+              # ────────────────────────────────────────────────────────────────
+              "colors" = {
+                "Yellow" = "#f9e2af";
+                "Red" = "#f38ba8";
+                "Note" = "#89b4fa";
+                "Important" = "#cba6f7";
+                "Green" = "#a6e3a1";
+              };
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Viewer behaviour ────────────────────────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              "defaultZoomValue" = "page-width";
+              # ────────────────────────────────────────────────────────────────
+              # Reuse one tab per PDF instead of opening duplicates.
+              # ────────────────────────────────────────────────────────────────
+              "singleTabForSinglePDF" = true;
+              "usePageUpAndPageDown" = true;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Obsidian compatibility ──────────────────────────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Workaround for the text-selection bug introduced in Obsidian 1.9
+              # (links to selections could not be copied). Keep on.
+              # ────────────────────────────────────────────────────────────────
+              "fixObsidianTextSelectionBug" = true;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Optional: Vim keybindings in the PDF viewer ─────────────────
+              # ────────────────────────────────────────────────────────────────
+              # "vim" = true;
+
+              # ────────────────────────────────────────────────────────────────
+              # ── Optional: copy → focus → paste automation ───────────────────
+              # ────────────────────────────────────────────────────────────────
+              # Selecting text copies a link, focuses the target note and pastes
+              # it. Powerful, but it changes how selections behave.
+              # ────────────────────────────────────────────────────────────────
+              # "autoCopy" = true;
+              # "autoFocus" = true;
+              # "autoPaste" = true;
             };
           }
 
